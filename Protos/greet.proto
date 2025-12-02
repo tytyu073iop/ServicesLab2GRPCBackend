@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option csharp_namespace = "WebApplication1";
+
+package rosterDb;
+
+import "google/protobuf/empty.proto";
+
+// The greeting service definition.
+service DbDriver {
+  rpc GetAllRosters (google.protobuf.Empty) returns (RosterArray);
+  rpc AddRoster (Roster) returns (google.protobuf.Empty);
+}
+
+message RosterArray {
+  repeated Roster rosters = 1;
+}
+
+message Roster {
+  string Playerid = 1;
+  int32 Jersey = 2;
+  string Fname = 3;
+  string Sname = 4;
+  string Position = 5;
+  string Birthday = 6;
+  int32 Weight = 7;
+  int32 Height = 8;
+  string Birthcity = 9;
+  string Birthstate = 10;
+}
